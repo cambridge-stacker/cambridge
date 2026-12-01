@@ -5,13 +5,7 @@ function loadSave()
 	player = loadFromFile('player.sav', true)
 	highscores = loadFromFile('highscores.sav', true)
 	
-	if not player.profile_picture then
-		
-		local success, profile_picture = pcall(loadImage, "res/img/profile_picture")
-		if success then
-			player.profile_picture = profile_picture
-		end
-	end
+	initPlayerData()
 end
 
 local configurable_inputs = {
@@ -185,9 +179,12 @@ function initPlayerData()
 	if not player.id then
 		player.id = love.math.random(0, 1e16 - 2)
 	end
-	local success, profile_picture = pcall(loadImage, "res/img/profile_picture")
-	if success then
-		player.profile_picture = profile_picture
+	if not player.profile_picture then
+		
+		local success, profile_picture = pcall(loadImage, "res/img/profile_picture")
+		if success then
+			player.profile_picture = profile_picture
+		end
 	end
 end
 
