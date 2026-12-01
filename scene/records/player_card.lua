@@ -122,9 +122,13 @@ function PlayerCardScene.renderCard(x, y, is_editing, field_name, section_highli
 	love.graphics.printf(player.name or "<INSERT NAME>", x + 70, y + 12, 240, "left")
 	love.graphics.setFont(font_3x5_2)
 	love.graphics.printf(getPlaytimeString(total_playtime) .. "\n" .. total_runs .. " att.", x + 30, y + 5, 300, "right")
-	local section_positions = {{x = 10, y = 80, section = player.mode_sections["BigA1-Standard"]}, {x = 170, y = 80}, {x = 10, y = 115}, {x = 170, y = 115}}
+	local section_positions = {{x = 10, y = 80}, {x = 170, y = 80}, {x = 10, y = 115}, {x = 170, y = 115}}
 	for key, value in pairs(section_positions) do
-		PlayerCardScene.renderCardSection(x + value.x, y + value.y, player.mode_sections[player.selected_sections[key]], key == section_highlight)
+		local section
+		if player.mode_sections and player.selected_sections then
+			section = player.mode_sections[player.selected_sections[key]]
+		end
+		PlayerCardScene.renderCardSection(x + value.x, y + value.y, section, key == section_highlight)
 	end
 	love.graphics.setFont(font_3x5_2)
 	love.graphics.setColor(1, 1, 1)
