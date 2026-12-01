@@ -66,8 +66,6 @@ function getTimestampDifference(timestamp)
 
 end
 
-print(getTimestampDifference(os.time() - 160000000))
-
 local function getBlinking()
 	return os.clock() % 0.5 < 0.25 and "_" or " "
 end
