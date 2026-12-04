@@ -113,7 +113,7 @@ function PlayerCardScene.renderCard(x, y, is_editing, field_name, section_highli
 		total_runs = total_runs + runs
 	end
 	drawImage(player.profile_picture or blocks.bone_classic["W"], x + 4, y + 4, 0, 64, 64)
-	local _, wraps = love.graphics.getFont():getWrap(player.name or "<INSERT NAME>", 240)
+	local _, wraps = love.graphics.getFont():getWrap(player.name or "<>", 240)
 	local width_last_line = love.graphics.getFont():getWidth(wraps[#wraps])
 	local last_line_y = love.graphics.getFont():getHeight() * (#wraps - 1)
 	if is_editing and field_name == "name" then
@@ -136,7 +136,7 @@ function PlayerCardScene.renderCard(x, y, is_editing, field_name, section_highli
 	if #wraps > 2 then
 		love.graphics.setFont(font_3x5)
 	end
-	_, wraps = love.graphics.getFont():getWrap(player.about_me, 265)
+	_, wraps = love.graphics.getFont():getWrap(player.about_me or "<>", 265)
 	width_last_line = love.graphics.getFont():getWidth(wraps[#wraps])
 	last_line_y = love.graphics.getFont():getHeight() * (#wraps - 1)
 	if is_editing and field_name == "about_me" then
