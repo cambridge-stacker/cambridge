@@ -132,7 +132,7 @@ function PlayerCardScene.renderCard(x, y, is_editing, field_name, section_highli
 	end
 	love.graphics.setFont(font_3x5_2)
 	love.graphics.setColor(1, 1, 1)
-	_, wraps = font_3x5_2:getWrap(player.about_me, 265)
+	_, wraps = font_3x5_2:getWrap(player.about_me or "<>", 265)
 	if #wraps > 2 then
 		love.graphics.setFont(font_3x5)
 	end
