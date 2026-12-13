@@ -44,9 +44,11 @@ end
 
 function ResourcePackScene:refreshPackSelection()
 	self.selected_resource_packs = {}
+	self.selected_resource_pack_pointers = {}
 	self.unselected_resource_packs = {}
 	for key, value in pairs(config.resource_packs_applied) do
-		self.selected_resource_packs[#self.selected_resource_packs + 1] = value
+		table.insert(self.selected_resource_packs, 1, value)
+		table.insert(self.selected_resource_pack_pointers, 1, key)
 	end
 	for key, value in pairs(self.valid_resource_packs) do
 		if not table.contains(config.resource_packs_applied, value) then
@@ -245,6 +247,8 @@ end
 
 function ResourcePackScene:swapSelectedPack(old_index, new_index)
 	playSE("hold")
+	old_index = self.selected_resource_pack_pointers[old_index]
+	new_index = self.selected_resource_pack_pointers[new_index]
 	local temp_value = config.resource_packs_applied[new_index]
 	config.resource_packs_applied[new_index] = config.resource_packs_applied[old_index]
 	config.resource_packs_applied[old_index] = temp_value
@@ -308,7 +312,7 @@ function ResourcePackScene:onInputPress(e)
 				local box_offset = self.left_menu_height - (resource_pack_index * 40)
 				love.graphics.rectangle("fill", 35, 55 - box_offset, 250, 40)
 				if cursorHoverArea(260, 60-box_offset, 40, 40) then
-					table.insert(config.resource_packs_applied, 1, self.unselected_resource_packs[resource_pack_index])
+					table.insert(config.resource_packs_applied, self.unselected_resource_packs[resource_pack_index])
 					self:refreshPackSelection()
 				end
 			end
@@ -320,7 +324,7 @@ function ResourcePackScene:onInputPress(e)
 				local box_offset = self.right_menu_height - (resource_pack_index * 40)
 				love.graphics.rectangle("fill", 355, 55 - box_offset, 250, 40)
 				if cursorHoverArea(360, 60-box_offset, 20, 40) then
-					table.remove(config.resource_packs_applied, resource_pack_index)
+					table.remove(config.resource_packs_applied, self.selected_resource_pack_pointers[resource_pack_index])
 					self:refreshPackSelection()
 				end
 				if cursorHoverArea(410, 60-box_offset, 40, 40) and resource_pack_index > 1 then
@@ -342,15 +346,16 @@ function ResourcePackScene:onInputPress(e)
 	else
 		self.mouse_control = false
 	end
+	local prev_right_selection_index = self.right_selection_index
 	if e.input == "hold" then
 		self.hold_swap = true
 	elseif e.input == "menu_decide" then
 		if self.selection_type == 1 and self.unselected_resource_packs_count > 0 then
-			table.insert(config.resource_packs_applied, 1, self.unselected_resource_packs[self.left_selection_index])
+			table.insert(config.resource_packs_applied, self.unselected_resource_packs[self.left_selection_index])
 			self.left_selection_index = math.max(self.left_selection_index - 1, 1)
 			self:refreshPackSelection()
 		elseif self.selection_type == 2 and self.selected_resource_packs_count > 0 then
-			table.remove(config.resource_packs_applied, self.right_selection_index)
+			table.remove(config.resource_packs_applied, self.selected_resource_pack_pointers[self.right_selection_index])
 			self.right_selection_index = math.max(self.right_selection_index - 1, 1)
 			self:refreshPackSelection()
 		elseif self.selection_type == 3 then
@@ -380,7 +385,6 @@ function ResourcePackScene:onInputPress(e)
 			self.selection_type = self.selection_type + 1
 		end
 	end
-	local prev_right_selection_index = self.right_selection_index
 	if self.hold_swap and prev_right_selection_index ~= self.right_selection_index then
 		local old_index = prev_right_selection_index
 		local new_index = self.right_selection_index
