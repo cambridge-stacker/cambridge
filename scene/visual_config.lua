@@ -87,7 +87,7 @@ Default: As it appears in versions prior to v0.4.
 Oshi's idea: Alternative layout proposed by Oshisaure.
 ]],
 		type = "options",
-		default = 1,
+		default = 2,
 	},
 	{
 		config_name = "credits_position",
