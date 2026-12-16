@@ -958,12 +958,11 @@ function ModeSelectScene:refreshHighscores()
 	end
 	local prev_highscores = self.mode_highscore
 	-- yes that : looks a bit stupid, and doesn't look like it should work, but it somehow does
-	self.mode_highscore = HighscoresScene:getHighscoreTable(hash, true)
+	self.mode_highscore, self.unformatted_highscore = HighscoresScene:getHighscoreTable(hash, true)
 	if #self.mode_highscore == 0 then
 		self.mode_highscore = nil -- legacy code moment
 		return
 	end
-	self.sorted_highscores = {}
 	self.highscore_index, self.index_count = HighscoresScene.getHighscoreIndexing(self.mode_highscore)
 	self.id_to_key = {}
 	for k, v in next, self.highscore_index do
@@ -996,7 +995,7 @@ end
 
 function ModeSelectScene:sortHighscoresByKey(key)
 	local table_content = {}
-	for k, v in pairs(self.mode_highscore) do
+	for k, v in pairs(self.unformatted_highscore) do
 		table_content[k] = {id = k, value = v}
 	end
 	local function padnum(d) return ("%03d%s"):format(#d, d) end
