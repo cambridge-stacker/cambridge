@@ -618,6 +618,7 @@ function ModeSelectScene:startMode()
 	config.current_folder_selections = current_folder_selections
 	saveConfig()
 	local mode = self.game_mode_folder[self.menu_state.mode]
+	self:injectSecretSequenceOnMatch(mode)
 	local metadata = {
 		secret_inputs = self.secret_inputs,
 		mode_configs = self.mode_configs
@@ -629,7 +630,6 @@ function ModeSelectScene:startMode()
 			end
 		end
 	end
-	self:injectSecretSequenceOnMatch(mode)
 	scene = GameScene(
 		mode,
 		self.ruleset_folder[self.menu_state.ruleset],
