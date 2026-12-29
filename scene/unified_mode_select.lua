@@ -50,6 +50,7 @@ function ModeSelectScene:new(params)
 	self.menu_slot_positions = {}
 	self.interpolated_menu_slot_positions = {}
 	--#endregion
+	self.transfer_inputs = {}
 	self.secret_inputs = {}
 	self.secret_sequence = {}
 	self.sequencing_start_frames = 0
@@ -635,6 +636,9 @@ function ModeSelectScene:startMode()
 		self.ruleset_folder[self.menu_state.ruleset],
 		metadata
 	)
+	for key, value in pairs(self.transfer_inputs) do
+		scene:onInputPress({input = key})
+	end
 end
 
 function ModeSelectScene:menuGoBack(menu_type)
@@ -785,7 +789,10 @@ function ModeSelectScene:onInputPress(e)
 				self:refreshHighscores()
 			end
 		end
-	elseif self.starting then return
+	elseif self.starting then
+		if not SYSTEM_INPUTS[e.input] then
+			self.transfer_inputs[e.input] = true
+		end
 	elseif e.type == "wheel" and not self.is_sequencing then
 		if #self.ruleset_folder == 0 or #self.game_mode_folder == 0 then
 			return
@@ -838,7 +845,11 @@ function ModeSelectScene:onInputRelease(e)
 	elseif e.input == "generic_2" then
 		self.input_timers["secret_sequencing"] = nil
 	end
-	if e.input == "menu_up" then
+	if self.starting then
+		if not SYSTEM_INPUTS[e.input] then
+			self.transfer_inputs[e.input] = false
+		end
+	elseif e.input == "menu_up" then
 		self.das_up = nil
 	elseif e.input == "menu_down" then
 		self.das_down = nil
@@ -846,7 +857,7 @@ function ModeSelectScene:onInputRelease(e)
 		self.das_left = nil
 	elseif e.input == "menu_right" then
 		self.das_right = nil
-	elseif e.input and not self.starting then
+	elseif e.input then
 		self.secret_inputs[e.input] = false
 	end
 end
