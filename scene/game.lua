@@ -67,9 +67,6 @@ function GameScene:update()
 			self.game.toolassisted = true
 			self.frame_steps = self.frame_steps - 1
 		end
-		if #self.time_measures % 100 == 0 and not self:verifyTimeIntegrity() then
-			self.game.ineligible = true
-		end
 		local inputs = {}
 		for input, value in pairs(self.inputs) do
 			inputs[input] = value
