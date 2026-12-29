@@ -65,8 +65,8 @@ ConfigScene.options = {
 		display_name = "Simult. SFX sources",
 		type = "slider",
 		description = [[
-The amount of instances of the same sound effect that may be played at once. High values may result in high memory consumption.
-(There are some exceptions in which this slider has no effect: for instance, SFX added through modes or rulesets.)]],
+The amount of instances of the same sound effect that may be played at once. High values may result in increased memory consumption.
+(There are some exceptions in which this slider has no effect: for instance, SFX added through modes or rulesets by legacy means.)]],
 		default = 10,
 		min = 1,
 		max = 30,
