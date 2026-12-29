@@ -224,6 +224,10 @@ function Marathon2020Game:updateLevel(increment, line_clear)
 	if not self.clear then
 		self:updateSectionTimes(self.level, new_level)
 		if not self.clear then
+			if not self.bell_rung and self.level == new_level then
+				playSE("bell")
+			end
+			self.bell_rung = self.level == new_level
 			self.level = new_level
 		end
 	end

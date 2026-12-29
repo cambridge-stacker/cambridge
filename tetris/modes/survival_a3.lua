@@ -148,6 +148,10 @@ end
 function SurvivalA3Game:onPieceEnter()
 	if (self.level % 100 ~= 99) and not self.clear and self.frames ~= 0 then
 		self.level = self.level + 1
+		self.bell_rung = false
+	elseif not self.bell_rung and self.frames ~= 0 then
+		playSE("bell")
+		self.bell_rung = true
 	end
 end
 

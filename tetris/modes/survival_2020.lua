@@ -150,6 +150,10 @@ function Survival2020Game:onPieceEnter()
 		(1900 <= self.level and self.level < 2019)
 	) then
 		self.level = self.level + 1
+		self.bell_rung = false
+	elseif not self.bell_rung then
+		playSE("bell")
+		self.bell_rung = true
 	end
 	self.total_delay = 0
 end

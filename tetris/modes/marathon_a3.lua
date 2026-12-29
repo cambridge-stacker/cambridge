@@ -174,6 +174,10 @@ function MarathonA3Game:onPieceEnter()
 		self.level = self.level + 1
 		self.speed_level = self.speed_level + 1
 		self.torikan_passed = self.level >= 500 and true or false
+		self.bell_rung = false
+	elseif not self.bell_rung and self.frames ~= 0 then
+		playSE("bell")
+		self.bell_rung = true
 	end
 end
 
