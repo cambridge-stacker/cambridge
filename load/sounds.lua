@@ -99,9 +99,9 @@ function loadSound(path, sound, subsound)
 		else
 			sounds_played[sound] = 0
 		end
-		local sound_data = love.sound.newSoundData(path)
+		local sound_source = love.audio.newSource(path, "static")
 		for k3 = 1, config.sound_sources do
-			buffer_tbl_ref[k3] = love.audio.newSource(sound_data)
+			buffer_tbl_ref[k3] = sound_source:clone()
 		end
 	end
 end
