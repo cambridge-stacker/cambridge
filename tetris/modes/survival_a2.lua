@@ -126,6 +126,9 @@ function SurvivalA2Game:onLineClear(cleared_row_count)
 				return
 			end
 		end
+		if math.floor(self.level / 100) < math.floor(new_level / 100) then
+			playSE("level_up")
+		end
 		self.level = new_level
 	end
 end

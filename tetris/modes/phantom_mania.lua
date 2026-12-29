@@ -138,7 +138,11 @@ function PhantomManiaGame:onLineClear(cleared_row_count)
 				self.level = 999
 			end
 			self.clear = true
+			playSE("level_up")
 		else
+			if math.floor(self.level / 100) < math.floor(new_level / 100) then
+				playSE("level_up")
+			end
 			self.level = new_level
 		end
 	end

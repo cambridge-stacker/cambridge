@@ -162,6 +162,9 @@ function MarathonA1Game:onLineClear(cleared_row_count)
 		if new_level == 999 then
 			self.clear = true
 		end
+		if math.floor(self.level / 100) < math.floor(new_level / 100) then
+			playSE("level_up")
+		end
 		self.level = new_level
 	end
 end

@@ -204,6 +204,7 @@ function Survival2020Game:updateSectionTimes(old_level, new_level)
 		else
 			self.grade = self.grade + 1
 		end
+		playSE("level_up")
 	end
 end
 

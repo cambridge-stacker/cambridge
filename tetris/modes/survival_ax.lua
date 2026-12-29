@@ -113,6 +113,7 @@ function SurvivalAXGame:updateSectionTimes(old_lines, new_lines)
 		table.insert(self.section_times, self:getSectionTime())
 		self.section_start_time = self.frames
 		self.section_clear = true
+		playSE("level_up")
 	end
 end
 

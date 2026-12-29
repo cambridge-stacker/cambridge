@@ -354,7 +354,11 @@ else return 20 end
 end
 
 function SakuraGame:onLineClear(cleared_row_count)
-	self.level = self.level + cleared_row_count
+	local new_level = self.level + cleared_row_count
+	if math.floor(self.level / 100) < math.floor(new_level / 100) then
+		playSE("level_up")
+	end
+	self.level = new_level
 	for i = 13, 24 do
 		for j = 1, 10 do
 			local block = self.grid.grid[i][j]

@@ -210,6 +210,7 @@ function SurvivalA3Game:updateSectionTimes(old_level, new_level)
 			self.coolregret_message = "REGRET!!"
 			self.coolregret_timer = 300
 		end
+		playSE("level_up")
 	end
 end
 

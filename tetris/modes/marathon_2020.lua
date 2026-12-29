@@ -377,6 +377,7 @@ function Marathon2020Game:updateSectionTimes(old_level, new_level)
 		end
 		self:checkTorikan(section)
 		self:checkClear(new_level)
+		playSE("level_up")
 	end
 end
 

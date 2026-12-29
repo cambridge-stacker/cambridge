@@ -88,7 +88,11 @@ end
 
 function StrategyGame:onLineClear(cleared_row_count)
 	if not self.clear then
-		self.level = math.min(999, self.level + cleared_row_count)
+		local new_level = math.min(999, self.level + cleared_row_count)
+		if math.floor(self.level / 100) < math.floor(new_level / 100) then
+			playSE("level_up")
+		end
+		self.level = new_level
 		if self.level == 999 then
 			self.clear = true
 		end

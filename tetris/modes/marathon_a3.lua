@@ -244,6 +244,7 @@ function MarathonA3Game:updateSectionTimes(old_level, new_level)
 		end
 
 		self.section_cool = false
+		playSE("level_up")
 	elseif old_level % 100 < 70 and new_level % 100 >= 70 then
 		-- record section 70 time
 		local section_70_time = self.frames - self.section_start_time
