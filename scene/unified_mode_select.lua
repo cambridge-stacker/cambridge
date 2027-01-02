@@ -846,7 +846,7 @@ function ModeSelectScene:onInputRelease(e)
 		self.input_timers["secret_sequencing"] = nil
 	end
 	if self.starting then
-		if not SYSTEM_INPUTS[e.input] then
+		if e.input and not SYSTEM_INPUTS[e.input] then
 			self.transfer_inputs[e.input] = false
 		end
 	elseif e.input == "menu_up" then
