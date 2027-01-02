@@ -790,7 +790,7 @@ function ModeSelectScene:onInputPress(e)
 			end
 		end
 	elseif self.starting then
-		if not SYSTEM_INPUTS[e.input] then
+		if e.input and not SYSTEM_INPUTS[e.input] then
 			self.transfer_inputs[e.input] = true
 		end
 	elseif e.type == "wheel" and not self.is_sequencing then
